@@ -4,7 +4,7 @@ import { getNotes, updateNote, createNote, deleteNote } from './db.js';
 const PORT = 3000
 const HOST = '127.0.0.1'
 
-const server = createServer(async (req, res) => { /* обновление заметки */
+const server = createServer(async (req, res) => {
         res.setHeader('Access-Control-Allow-Origin', '*');
         res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
         res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
@@ -26,13 +26,13 @@ const server = createServer(async (req, res) => { /* обновление зам
         return
         }
 
-        if (req.method === 'OPTIONS') { /* можно ли отправлять более сложные запросы */
+        if (req.method === 'OPTIONS') {
             res.writeHead(204);
             res.end();
             return;
         }
 
-        if(req.method === 'POST' && req.url === '/notes') { /* создание заметки */
+        if(req.method === 'POST' && req.url === '/notes') {
             try {
                 const buffers = []
 
@@ -53,7 +53,7 @@ const server = createServer(async (req, res) => { /* обновление зам
             return
     }
 
-    if (req.method === 'GET' && req.url === '/notes') { /* получение списка */
+    if (req.method === 'GET' && req.url === '/notes') {
         try {
             const { rows } = await getNotes()
             res.writeHead(200, { 'Content-Type': 'application/json' });
@@ -66,7 +66,7 @@ const server = createServer(async (req, res) => { /* обновление зам
         return
     }
 
-    if (req.method === 'DELETE' && req.url.startsWith('/notes')) { /* удаление */
+    if (req.method === 'DELETE' && req.url.startsWith('/notes')) {
         const id = Number(req.url.split('/')[2])
         await deleteNote(id)
         res.end(JSON.stringify({status: true}))
