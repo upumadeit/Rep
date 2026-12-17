@@ -3,7 +3,7 @@ import StarterKit from '@tiptap/starter-kit'
 import { getNotes, createNote } from './db.js'
 import debounce from 'lodash.debounce'
 
-const saveNote = debounce((id, description)=> { /* период сохранения заметок в 500 мс */
+const saveNote = debounce((id, description)=> {
     fetch(`http://127.0.0.1:3000/notes/${id}`, {
         method: 'PUT',
         headers: {'Content-Type': 'application/json'},
@@ -11,7 +11,7 @@ const saveNote = debounce((id, description)=> { /* период сохранен
     })
 }, 500)
 
-const editor = new Editor({ /* создание редактора */
+const editor = new Editor({
     element: document.querySelector('#editor__content'),
     extensions: [StarterKit],
     content: '',
@@ -22,7 +22,7 @@ const editor = new Editor({ /* создание редактора */
 } 
 })
 
-const buttons = document.querySelectorAll('[data-tiptap-button]') /* кнопки редактора */
+const buttons = document.querySelectorAll('[data-tiptap-button]')
 buttons.forEach((button) => {
     button.addEventListener('click', () => {
         const command = button.dataset.tiptapButton
@@ -110,10 +110,10 @@ const searchInput = document.getElementById('search')
 
 const days = ["Вс","Пн","Вт","Ср","Чт","Пт","Сб"]
 
-const notes = await initDB() /* подгружает заметки из бд и выводит на экран */
+const notes = await initDB()
 console.log(notes)
 
-async function initDB() { /* их загрузка */
+async function initDB() {
     try {
         return await getNotes()
     } catch (e) {
@@ -125,14 +125,14 @@ async function initDB() { /* их загрузка */
 let currentNote = notes[0] || null
 editor.commands.setContent(currentNote ? currentNote.description : '')
 
-iconHide.addEventListener('click', () => { /* кнопка скрытия меню заметок */
+iconHide.addEventListener('click', () => {
     app.classList.toggle('app_navbar-hidden')
 })
 
-createBtn.addEventListener('click', () => modal.style.display = 'flex') /* кнока создание заметки */
+createBtn.addEventListener('click', () => modal.style.display = 'flex')
 
-btnClose.addEventListener('click', (e) => { /* кнопка закрытия окна создания */
-    e.preventDefault() /* отменяет действие браузера по умолчанию (перезагрузка) */
+btnClose.addEventListener('click', (e) => {
+    e.preventDefault()
     modal.style.display = 'none'
 })
 
@@ -140,10 +140,10 @@ modal.addEventListener('click', (e) => {
     if (e.target === modal) modal.style.display = 'none'
 })
 
-btnSave.addEventListener('click', async (e) => { /* кнопка сохранения */
+btnSave.addEventListener('click', async (e) => {
     e.preventDefault()
 
-    const note = { /* наполнение заметки */
+    const note = {
         title: formTitle.value || 'Новая заметка',
         description: {
             content: [{
@@ -181,7 +181,7 @@ btnSave.addEventListener('click', async (e) => { /* кнопка сохране�
     renderNavbar()
 })
 
-delBtn.addEventListener('click', () =>{ /* кнопка удаления */
+delBtn.addEventListener('click', () =>{
     if (!currentNote) return
 
     const id = currentNote.id
@@ -198,7 +198,7 @@ delBtn.addEventListener('click', () =>{ /* кнопка удаления */
     }
 })
 
-searchInput.addEventListener('input', () =>{ /* поиск по заметкам */
+searchInput.addEventListener('input', () =>{
     const query = searchInput.value.toLowerCase()
     navbarElement.querySelectorAll('.navbar__month-note').forEach((el, i)=>{
         const match = notes[i].title.toLowerCase().includes(query)
@@ -206,7 +206,7 @@ searchInput.addEventListener('input', () =>{ /* поиск по заметкам
     })
 })
 
-function getNoteHTML(note) { /* построение списка */
+function getNoteHTML(note) {
     const rootElement = document.createElement('div')
     rootElement.classList.add('navbar__month-note')
 
@@ -239,7 +239,7 @@ function getNoteHTML(note) { /* построение списка */
     return rootElement
 }
 
-function renderNavbar() { /* отрисовка списка всех заметок в меню */
+function renderNavbar() {
     navbarElement.innerHTML = ''
     for (const note of notes) {
         const el = getNoteHTML(note)
