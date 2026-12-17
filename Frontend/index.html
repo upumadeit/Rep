@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./style.css">
+    <title>NoteApp</title>
+</head>
+<body>
+    <div class="app" id="app">
+        <section class="sidebar">
+            <div class="sidebar__icon" id="hide">
+                <img src="./hamburger.png" alt="hb" width="25" height="25">
+            </div>
+            <div class="sidebar__sett">
+                <img src="./logo.png" alt="lg" width="25" height="25">
+            </div>
+        </section>
+        <section class="navbar">
+            <div class="navbar__controls">
+                <div class="navbar__sorting">Сортировка</div>
+                <input class="navbar__controls-input" type="text" id="search" placeholder="Поиск заметок">
+                <button class="navbar__controls-btn" id="create-btn">Добавить заметку</button>
+            </div>
+            <div class="navbar__scroll">
+                <div class="navbar__month" id="navbar"></div>
+            </div>
+            </section>
+            <section class="editor">
+                <div class="editor__navbar">
+                    <button class="backb" id="back-btn">&lt;</button>
+                    <button class="nextb" id="next-btn">&gt;</button>
+                    <div class="delete" id="trash">
+                        <img src="./trash.png" alt="tr" width="30" height="30">
+                    </div>
+                </div>
+                <div class="editor-container"></div>
+                    <div class="toolbar" id="toolbar">
+                        <button data-tiptap-button="bold">Bold</button>
+                        <button data-tiptap-button="italic">Italic</button>
+                        <button data-tiptap-button="strike">Strike</button>
+                        <button data-tiptap-button="code">Code</button>
+                        <button data-tiptap-button="h1">H1</button>
+                        <button data-tiptap-button="h2">H2</button>
+                        <button data-tiptap-button="bulletList">Bullet List</button>
+                        <button data-tiptap-button="orderedList">Ordered List</button>
+                        <button data-tiptap-button="blockquote">Blockquote</button>
+                        <button data-tiptap-button="codeBlock">Code Block</button>
+                    </div>
+                <div class="editor__content" id="editor__content"></div>
+            </section>       
+    </div>
+        <div class="shadow" id="shadow">
+            <form class="form-create">
+                <input id="form-title" class="form-create__title" type="text" placeholder="Заголовок">
+                <textarea id="form-desc" class="form-create__desc" placeholder="Контент" rows="15"></textarea>
+                <button class="form-create__save-btn" id="btn-save">Сохранить</button>
+                <button class="form-create__close-btn" id="btn-close">x</button>
+            </form>
+        </div>
+    <script type="module" src="./script.js"></script>
+</body>
+</html>

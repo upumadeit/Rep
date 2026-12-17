@@ -1,0 +1,310 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+.app {
+    display: flex;
+    padding: 10px;
+    height: 100vh;
+    width: 100vw;
+    margin: 0px;
+    padding: 0px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.sidebar {
+    background: #6946C8;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+}
+
+.sidebar__icon {
+    cursor: pointer;
+    filter: invert(1);
+}
+
+.sidebar__sett {
+    filter: invert(1);
+}
+
+.navbar {
+    width: 320px;
+    height: 100vh;
+    border-right: 1px solid #e0e0e0;
+    overflow-y: auto;
+    margin: 0px;
+    padding: 0px;
+    background: rgba(128, 128, 128, 0.085);
+}
+
+.navbar__controls {
+    display: grid;
+    grid-template-columns: 50% 50%;
+    padding: 14px 10px;
+    align-items: center;
+}
+
+.navbar__controls-input {
+    width: 140px;
+    height: 20px;
+    padding: 5px;
+    margin-left: 10px;
+}
+
+.navbar__month-title {
+    display: flex;
+    padding: 20px;
+    height: 5px;
+    align-items: center;
+    background-color: #E5E9EA;
+}
+
+.navbar__month-note {
+    height: 100px;
+    position: relative;
+    display: flex;
+    border-bottom: 1px solid #e0e0e0;
+    cursor: pointer;
+    border-left: 4px solid transparent;
+    margin: 0;
+
+}
+
+.navbar__month-note:hover {
+    background-color: white;
+    border-left-color: #6c3cf0;
+    box-shadow: -4px 0 0 0 #6c3cf0;
+}
+
+.navbar__month-note-date {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+}
+
+.navbar__month-note-desc {
+    display: grid;
+    align-items: center;
+    padding: 30px;
+}
+
+.app_navbar-hidden .navbar {
+    display: none;
+}
+
+.navbar__controls-btn {
+    grid-column: 1 / -1;
+    margin-top: 8px;
+}
+
+.editor {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.editor__tools {
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.editor__content {
+    flex: 1;
+    overflow-y: auto;
+    display: block;
+    padding: 20px;
+    max-width: 96rem;
+    width: 100%;
+    align-self: flex-start;
+}
+
+.editor__navbar {
+    display: flex;
+    height: 49px;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 20px;
+}
+
+.left__arrow,
+.right__arrow {
+    cursor: pointer;
+}
+
+.del_icon {
+    margin-left: auto;
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+.increase {
+    display: flex;
+    margin-top: auto;
+    height: 40px;
+    align-items: center;
+}
+
+.scale__block {
+    margin-left: 30px;
+}
+
+.full__screen {
+    display: flex;
+    margin-left: auto;
+    margin-right: 30px;
+    cursor: pointer;
+}
+
+.shadow {
+    position: fixed;
+    background: rgba(0, 0, 0, 0.300);
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.form-create {
+    width: 500px;
+    height: fit-content;
+    background: white;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border-radius: 15px;
+    position: relative;
+}
+
+.form-create__title,
+.form-create__desc {
+    padding: 10px;
+}
+
+.form-create__save-btn {
+    padding: 10px;
+    background: #6946C8;
+    color: white;
+    border: 1px solid #7f64ca;
+    border-radius: 10px;
+}
+
+.form-create__close-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid #7f64ca;
+    background: #6946C8;
+    color: white;
+    position: absolute;
+    right: -10px;
+    top: -10px;
+}
+
+.editor-container {
+    max-width: 48rem;
+    margin: 0 auto;
+}
+
+.toolbar {
+    display: flex;
+    gap: 0.25rem;
+    padding: 0.5rem;
+    border: 1px solid #d1d5db;
+    border-bottom: none;
+    border-radius: 0.375rem 0.375rem 0 0;
+    background: #f9fafb;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.toolbar button {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+    border: 1px solid transparent;
+    border-radius: 0.25rem;
+    background: transparent;
+    cursor: pointer;
+}
+
+.toolbar button:hover {
+    background: #e5e7eb;
+}
+
+.toolbar button.is-active {
+    background: #111827;
+    color: #fff;
+}
+
+.tiptap {
+    padding: 0.75rem 1rem;
+    border-radius: 0 0 0.375rem 0.375rem;
+    min-height: 10rem;
+    outline: none;
+}
+
+.tiptap p {
+    margin: 0.5rem 0;
+}
+
+.tiptap h1,
+.tiptap h2,
+.tiptap h3 {
+    margin: 1rem 0 0.5rem;
+}
+
+.tiptap ul,
+.tiptap ol {
+    padding-left: 1.5rem;
+}
+
+.tiptap pre {
+    background: #111827;
+    color: #f3f4f6;
+    padding: 0.75rem;
+    border-radius: 0.25rem;
+    font-size: 0.875rem;
+}
+
+.tiptap code {
+    background: #f3f4f6;
+    padding: 0.125rem 0.25rem;
+    border-radius: 0.25rem;
+    font-size: 0.875rem;
+}
+
+.tiptap pre code {
+    background: transparent;
+    padding: 0;
+}
+
+.delete {
+    cursor: pointer;
+    margin-left: auto;
+}
+
+.backb,
+.nextb {
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+}
